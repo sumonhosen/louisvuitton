@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Gift Box</title>
+  <style>
+    body {
+      background: #fff8dc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .gift-container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      cursor: pointer;
+    }
+
+    .gift-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      top: 0;
+      left: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .open-box, .money {
+      opacity: 0;
+    }
+
+    .gift-container.open .closed-box {
+      opacity: 0;
+    }
+
+    .gift-container.open .open-box {
+      opacity: 1;
+    }
+
+    .gift-container.open .money {
+      opacity: 1;
+      animation: fly-money 1s ease-out forwards;
+    }
+
+    @keyframes fly-money {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      100% { transform: translateY(-100px) scale(1.2); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="gift-container" onclick="openGift(this)">
+  <!-- Close Box -->
+  <img src="1.png" alt="Closed Box" class="gift-image closed-box">
+
+  <!-- Open Box -->
+  <img src="2.png" alt="Open Box" class="gift-image open-box">
+
+  <!-- Gift -->
+  <img src="3.png" alt="Money" class="gift-image money">
+  
+  <!-- Gift 40X -->
+  <img src="4.png" alt="Money" class="gift-image money">
+</div>
+
+<script>
+  function openGift(el) {
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
